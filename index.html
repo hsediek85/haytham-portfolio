@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هيثم الماشي — معلم تقنية المعلومات</title>
+<meta name="description" content="هيثم الماشي، معلم تقنية المعلومات في مدرسة السلطان تيمور بن فيصل (5-10) بسلطنة عمان: دروس مصوّرة، ومبادرة حارس الأمان الرقمي، وتصميم مواد تعليمية.">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="هيثم الماشي — معلم تقنية المعلومات">
+<meta property="og:description" content="دروس مصوّرة، ومبادرة حارس الأمان الرقمي، ومواد تعليمية من تصميمي.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --panel:#101010; --panel2:#161616; --off:#F4F4EF; --off2:#E7E7DF;
+  --txt:#F5F5F0; --mut:#9C9C95; --dark:#0A0A0A; --line:rgba(255,255,255,.12);
+  --accent:#C4F542; --radius:26px;
+  --font-display:"Noto Kufi Arabic",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:var(--font-body);font-size:16px;line-height:1.75;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:900;line-height:1.25;margin:0;letter-spacing:0}
+p{margin:0}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:16px}
+@media(min-width:768px){.wrap{padding-inline:28px}}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--accent);color:#0A0A0A;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:19px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:15px}
+.brand-role{font-size:11px;color:var(--mut)}
+.nav{display:none}
+@media(min-width:900px){
+  .nav{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px}
+  .nav a{padding:7px 16px;border-radius:999px;font-size:14px;color:var(--off2);transition:background .2s,color .2s}
+  .nav a:hover{background:#1d1d1d}
+  .nav a.on{background:var(--accent);color:#0A0A0A;font-weight:600}
+}
+.head-cta{display:none}
+@media(min-width:900px){.head-cta{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--off2)}}
+.mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav a{flex:0 0 auto;font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--off2)}
+.mobile-nav a.on{background:var(--accent);color:#0A0A0A;border-color:var(--accent);font-weight:600}
+@media(min-width:900px){.mobile-nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:14px}
+.hero-card{background:var(--off);color:var(--dark);border-radius:var(--radius);padding:26px 20px 22px;position:relative;overflow:hidden}
+@media(min-width:768px){.hero-card{padding:38px 44px 34px;border-radius:32px}}
+.hero-glow{position:absolute;inset-inline-start:-15%;top:-30%;width:60%;height:70%;background:radial-gradient(circle,rgba(196,245,66,.5),rgba(196,245,66,0) 65%);filter:blur(10px);pointer-events:none}
+.hero-badge{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:7px 14px;color:#2a2a26}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:#1f8a3b}
+.hero-name{position:relative;font-size:clamp(2.7rem,13vw,6.4rem);margin:18px 0 0;letter-spacing:-.01em;line-height:1.05}
+.hero-claim{position:relative;font-family:var(--font-display);font-weight:800;font-size:clamp(1.15rem,4.6vw,2.15rem);line-height:1.5;margin-top:14px;color:#111}
+.hero-claim .hl{background:var(--dark);color:var(--accent);padding:0 .28em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-lede{position:relative;max-width:56ch;color:#43433d;font-size:15px;margin-top:18px}
+.hero-actions{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-size:14.5px;font-weight:600;border:1px solid transparent;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--accent);color:#0A0A0A}
+.btn-ghost{background:transparent;border-color:rgba(0,0,0,.22);color:#111}
+.hero-stats{position:relative;display:grid;grid-template-columns:1fr;gap:0;margin-top:28px;border-top:1px solid rgba(0,0,0,.12)}
+.hero-stats .st{padding:16px 0;border-bottom:1px solid rgba(0,0,0,.12);display:flex;align-items:baseline;gap:10px}
+.hero-stats .num{font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1;color:#111}
+.hero-stats .lbl{font-size:13.5px;color:#43433d}
+@media(min-width:700px){
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:0 26px}
+  .hero-stats .st{border-bottom:0;padding:18px 0 4px;flex-direction:column;align-items:flex-start;gap:6px}
+  .hero-stats .num{font-size:38px}
+}
+
+/* ---------- sections ---------- */
+.sec{padding-block:64px}
+@media(min-width:768px){.sec{padding-block:96px}}
+.sec-head{margin-bottom:26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.04em;color:var(--accent);font-weight:500;margin-bottom:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.7}
+.sec-title{font-size:clamp(1.9rem,7.4vw,3.4rem);line-height:1.2}
+.sec-lede{color:var(--mut);max-width:60ch;margin-top:14px;font-size:15px}
+
+/* filters */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px;margin-bottom:22px;scrollbar-width:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;background:transparent;border:0;color:var(--off2);font-family:var(--font-body);font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.filters button:hover{background:#1e1e1e}
+.filters button[aria-pressed="true"]{background:var(--accent);color:#0A0A0A;font-weight:600}
+
+/* work grid */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s,background .25s;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:rgba(196,245,66,.45);background:var(--panel2)}
+.card.light{background:var(--off);color:var(--dark);border-color:transparent}
+.card.light:hover{background:#fff}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-num{font-family:var(--font-display);font-weight:900;font-size:34px;line-height:1;color:rgba(245,245,240,.16)}
+.card.light .card-num{color:rgba(10,10,10,.13)}
+.chip{font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--off2);white-space:nowrap}
+.card.light .chip{border-color:rgba(0,0,0,.14);color:#43433d}
+.chip.video{color:var(--accent);border-color:rgba(196,245,66,.4)}
+.card.light .chip.video{color:#4a6b00;border-color:rgba(74,107,0,.3)}
+.card h3{font-size:20px;line-height:1.45}
+.card .desc{font-size:14px;color:var(--mut);line-height:1.85}
+.card.light .desc{color:#43433d}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.card ul li{font-size:13px;color:var(--off2);display:flex;gap:8px;align-items:flex-start;line-height:1.7}
+.card.light ul li{color:#2a2a26}
+.card ul li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:9px;flex:0 0 auto}
+.card.light ul li::before{background:#6d9400}
+.card .dur{color:var(--mut);font-size:12px;margin-inline-start:auto;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.card.light .dur{color:#6d6d66}
+.card-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--accent);padding-top:6px}
+.card.light .card-link{color:#3d5a00}
+.card-link svg{width:14px;height:14px;transform:scaleX(-1)}
+
+/* about */
+.about{display:grid;gap:24px}
+@media(min-width:900px){.about{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}}
+.about-body p{color:var(--off2);font-size:15.5px;margin-bottom:14px}
+.about-body p:last-child{margin-bottom:0}
+.about-body strong{color:#fff;font-weight:600}
+.principles{display:grid;gap:10px;margin-top:22px}
+.pr{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pr .n{font-family:var(--font-display);font-weight:800;font-size:12px;color:var(--accent);padding-top:3px}
+.pr .t{font-size:14.5px;font-weight:600;color:#fff}
+.pr .d{font-size:13px;color:var(--mut);line-height:1.7}
+.facts-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.facts-card h3{font-size:16px;margin-bottom:14px;color:#fff}
+.fact-row{display:flex;justify-content:space-between;gap:14px;padding-block:11px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px}
+.fact-row:last-child{border-bottom:0}
+.fact-row .k{color:var(--mut)}
+.fact-row .v{color:var(--off);text-align:left;font-weight:500}
+
+/* timeline */
+.tl{position:relative;padding-inline-start:26px;display:flex;flex-direction:column;gap:8px}
+.tl::before{content:"";position:absolute;inset-inline-start:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,rgba(196,245,66,.85),rgba(196,245,66,.05));border-radius:2px}
+.tl-item{position:relative;padding:16px 0 16px 0}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-26px;top:24px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);margin-inline-start:1px}
+.tl-date{font-size:12px;color:var(--accent);letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-bottom:6px;display:block}
+.tl-item h3{font-size:17px;color:#fff;line-height:1.5}
+.tl-item p{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.85}
+.tl-item .where{font-size:12.5px;color:var(--off2);margin-top:8px;display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+@media(min-width:768px){
+  .tl{padding-inline-start:34px}
+  .tl::before{inset-inline-start:8px}
+  .tl-item::before{inset-inline-start:-34px;width:13px;height:13px}
+  .tl-item{padding:20px 0}
+}
+
+/* contact */
+.contact-card{background:linear-gradient(160deg,#151515,#0d0d0d 60%);border:1px solid var(--line);border-radius:var(--radius);padding:30px 22px;position:relative;overflow:hidden}
+@media(min-width:768px){.contact-card{padding:52px 48px}}
+.contact-card::after{content:"";position:absolute;inset-inline-end:-10%;bottom:-40%;width:52%;height:90%;background:radial-gradient(circle,rgba(196,245,66,.18),transparent 62%);pointer-events:none}
+.contact-title{font-size:clamp(1.8rem,7vw,3.2rem);line-height:1.22;position:relative}
+.contact-title .hl{color:var(--accent)}
+.contact-lede{color:var(--mut);max-width:52ch;margin-top:14px;position:relative;font-size:15px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative}
+.contact-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09);position:relative;font-size:13px;color:var(--mut)}
+.contact-meta span{display:inline-flex;align-items:center;gap:7px}
+.contact-meta b{color:var(--off2);font-weight:500}
+
+/* footer */
+.foot{border-top:1px solid rgba(255,255,255,.07);padding-block:26px;margin-top:10px}
+.foot-inner{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--mut)}
+@media(min-width:700px){.foot-inner{flex-direction:row;align-items:center;justify-content:space-between}}
+.foot-inner a{color:var(--off2)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.card.hide{display:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .card,.btn{transition:none}
+  .card:hover,.btn:hover{transform:none}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:8px;top:8px;background:var(--accent);color:#000;padding:8px 14px;border-radius:8px;z-index:99}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">تجاوز إلى الأعمال</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="هيثم الماشي">
+      <span class="brand-mark" aria-hidden="true">هـ</span>
+      <span class="brand-txt">
+        <span class="brand-name">هيثــم الماشــي</span>
+        <span class="brand-role">معلم تقنية المعلومات</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#top" class="on">الرئيسية</a>
+      <a href="#work">أعمــالي</a>
+      <a href="#about">عنــي</a>
+      <a href="#journey">الرحــلة</a>
+      <a href="#contact">تواصــل</a>
+    </nav>
+    <a class="head-cta" href="#contact">تواصل معي <span aria-hidden="true">←</span></a>
+  </div>
+  <nav class="mobile-nav" aria-label="التنقل">
+    <a href="#top" class="on">الرئيسية</a>
+    <a href="#work">أعمالي</a>
+    <a href="#about">عني</a>
+    <a href="#journey">الرحلة</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-name">
+    <div class="hero-card">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <span class="hero-badge"><span class="dot" aria-hidden="true"></span> مدرسة السلطان تيمور بن فيصل (5-10) · سلطنة عمان</span>
+      <h1 class="hero-name" id="hero-name">هيثــم الماشــي</h1>
+      <p class="hero-claim">أُدرّس تقنية المعلومات، وأُحوّل الدرس إلى <span class="hl">فيديو</span> و<span class="hl">مبادرة</span> تُفهم.</p>
+      <p class="hero-lede">معلم تقنية المعلومات في مدرسة السلطان تيمور بن فيصل (5-10). أعمل مع مناهج الصفوف الخامس والسابع والتاسع: أُنتج لكل درس فيديو شرح بالعربية المبسطة، وأُعدّ العروض والملصقات والأنشطة، وأُدير مع زميلي أ/ أحمد السويسي مبادرة «حارس الأمان الرقمي».</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#work">شاهــد أعمالي</a>
+        <a class="btn btn-ghost" href="#contact">تواصــل معي</a>
+      </div>
+      <div class="hero-stats">
+        <div class="st"><span class="num">3</span><span class="lbl">صفوف أُدرّسها: الخامس والسابع والتاسع</span></div>
+        <div class="st"><span class="num">10</span><span class="lbl">شُعب دراسية في الجدول</span></div>
+        <div class="st"><span class="num">4</span><span class="lbl">محاور في مبادرة حارس الأمان الرقمي</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="work" aria-labelledby="work-title">
+    <div class="sec-head rv">
+      <span class="eyebrow">أعمــالي</span>
+      <h2 class="sec-title" id="work-title">ما أنجزتــه فعــلًا</h2>
+      <p class="sec-lede">دروس مصوّرة للصفوف التي أُدرّسها، ومبادرة توعية كاملة بملصقاتها وعروضها وأفلامها، ومواد صمّمتها للمدرسة. كل ما هنا نُفّذ ونُشر هذا الفصل الدراسي.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="تصفية الأعمال">
+      <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+      <button type="button" data-filter="video" aria-pressed="false">فيديو</button>
+      <button type="button" data-filter="initiative" aria-pressed="false">المبادرة</button>
+      <button type="button" data-filter="design" aria-pressed="false">تصميم</button>
+      <button type="button" data-filter="other" aria-pressed="false">أخرى</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card rv" data-cat="video">
+        <div class="card-top"><span class="card-num">01</span><span class="chip video">فيديو · الصف الخامس</span></div>
+        <h3>ثلاثة دروس مصوّرة للصف الخامس</h3>
+        <p class="desc">شرح كامل لكل درس بالعربية المبسطة، بمخططات مُعدّة للدرس وصور واضحة بدل صور الكتاب.</p>
+        <ul>
+          <li>الشبكات وأنواعها <span class="dur">15:54</span></li>
+          <li>تنسيق وإدارة البريد الإلكتروني <span class="dur">15:18</span></li>
+          <li>الأمان عبر الإنترنت <span class="dur">15:01</span></li>
+        </ul>
+        <p class="desc" style="font-size:12.5px">دروس «الأمان عبر الإنترنت» و«البريد الإلكتروني» نُشرت في دروس منصة نور وفُتحت للطلاب.</p>
+      </article>
+
+      <article class="card light rv" data-cat="video">
+        <div class="card-top"><span class="card-num">02</span><span class="chip video">فيديو · الصف السابع</span></div>
+        <h3>ثلاثة دروس مصوّرة للصف السابع</h3>
+        <p class="desc">كل درس يبدأ بمقدمة تحمل عنوان الدرس واسم المادة، وينتهي بتقويم وأنشطة وأسئلة مع إجاباتها.</p>
+        <ul>
+          <li>اختيار الجهاز وإمكانية الوصول وحل المشكلات <span class="dur">≈5:00</span></li>
+          <li>المواطنة الرقمية <span class="dur">15:28</span></li>
+          <li>شرح المشروع <span class="dur">3:50</span></li>
+        </ul>
+      </article>
+
+      <article class="card rv" data-cat="video">
+        <div class="card-top"><span class="card-num">03</span><span class="chip video">فيديو · الصف التاسع</span></div>
+        <h3>درسا الشبكات للصف التاسع</h3>
+        <p class="desc">وحدة الشبكات كاملة بمخططات من تصميمي وصور حقيقية للأجهزة، بلا صور من الكتاب.</p>
+        <ul>
+          <li>مقدمة في الشبكات <span class="dur">12:22</span></li>
+          <li>الربط بين الشبكات <span class="dur">15:18</span></li>
+        </ul>
+      </article>
+
+      <article class="card light rv" data-cat="initiative">
+        <div class="card-top"><span class="card-num">04</span><span class="chip">مبادرة</span></div>
+        <h3>مبادرة «حارس الأمان الرقمي»</h3>
+        <p class="desc">مبادرة مدرسية أقودها مع زميلي أ/ أحمد السويسي لطلاب الصفوف من الخامس إلى العاشر، في أربعة محاور وخطة ثمانية أسابيع وأربعة عشر نشاطًا.</p>
+        <ul>
+          <li>كلمات المرور</li>
+          <li>الاحتيال والروابط المزيفة</li>
+          <li>خصوصية الحسابات</li>
+          <li>السلوك الرقمي والتنمّر الإلكتروني</li>
+        </ul>
+      </article>
+
+      <article class="card rv" data-cat="design initiative">
+        <div class="card-top"><span class="card-num">05</span><span class="chip">تصميم</span></div>
+        <h3>خمسة ملصقات A4 للمبادرة</h3>
+        <p class="desc">ملصقات للجدران بألوان زاهية وتركيبات تُصوّر القرصنة والاحتيال، بشعار المدرسة وأسماء الإعداد على شريط أسفل كل ملصق.</p>
+      </article>
+
+      <article class="card light rv" data-cat="design initiative">
+        <div class="card-top"><span class="card-num">06</span><span class="chip">تصميم</span></div>
+        <h3>عرض تفاعلي من 13 شريحة</h3>
+        <p class="desc">عرض بقائمة تنقل وحركات وأنشطة Wordwall مدمجة وملاحظات للمعلم، جاهز لتقديمه في الحصة.</p>
+      </article>
+
+      <article class="card rv" data-cat="video initiative">
+        <div class="card-top"><span class="card-num">07</span><span class="chip video">فيديو</span></div>
+        <h3>أربعة ريلز، محور لكل ريل</h3>
+        <p class="desc">مقاطع قصيرة نحو 30 ثانية لكل محور من محاور المبادرة، بصوت معلم واضح وباللهجة العمانية.</p>
+      </article>
+
+      <article class="card light rv" data-cat="video initiative">
+        <div class="card-top"><span class="card-num">08</span><span class="chip video">فيديو</span></div>
+        <h3>فيلم «المفتاح»</h3>
+        <p class="desc">فيلم توعوي 3:28 عن طالب في الصف التاسع يعطي كلمة مروره لشخص غريب، ورسالته: «اللي يطلب مفتاحك ما يبيه لك».</p>
+      </article>
+
+      <article class="card rv" data-cat="design initiative">
+        <div class="card-top"><span class="card-num">09</span><span class="chip">تصميم</span></div>
+        <h3>حزمة التواصل مع الأسرة</h3>
+        <p class="desc">ثلاث قطع تُوصل المبادرة إلى البيت والمدرسة، بتصميم مطبوع جاهز.</p>
+        <ul>
+          <li>رسالة لولي الأمر مع اتفاقية أسرية ونموذج إعادة</li>
+          <li>دليل الجيب: عشر قواعد أساسية وتعهّد</li>
+          <li>فقرة إذاعية للمدرسة</li>
+        </ul>
+      </article>
+
+      <article class="card light rv" data-cat="other initiative">
+        <div class="card-top"><span class="card-num">10</span><span class="chip">أخرى</span></div>
+        <h3>استبيان «ماذا أفعل على الإنترنت؟»</h3>
+        <p class="desc">استبيان مجهول لطلاب الصفوف من الخامس إلى العاشر، لقياس سلوكهم الرقمي قبل المبادرة.</p>
+        <a class="card-link" href="https://forms.gle/zb1SEitLZSbwzDFK6" target="_blank" rel="noopener">افتح الاستبيان <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="card rv" data-cat="other">
+        <div class="card-top"><span class="card-num">11</span><span class="chip">أخرى</span></div>
+        <h3>تقرير التقويم الذاتي 2026–2027</h3>
+        <p class="desc">تنسيق تقرير المدرسة في 39 صفحة: خطة تحسينية في آخر التقرير، جداول الإتقان مستبدلة بأوراق المدرسة في صفحات أفقية، وكل صفحة مرقّمة.</p>
+      </article>
+
+      <article class="card light rv" data-cat="other">
+        <div class="card-top"><span class="card-num">12</span><span class="chip">أخرى</span></div>
+        <h3>مجلة «عبق الخريف واللبان»</h3>
+        <p class="desc">مجلة إلكترونية بصفحات مصمّمة، منشورة على الويب لتُقرأ من أي جهاز.</p>
+        <a class="card-link" href="https://hsediek85.github.io/osama-magazine/" target="_blank" rel="noopener">افتح المجلة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec wrap" id="about" aria-labelledby="about-title">
+    <div class="sec-head rv">
+      <span class="eyebrow">عنــي</span>
+      <h2 class="sec-title" id="about-title">معلّــم يصنــع مادتــه</h2>
+    </div>
+    <div class="about">
+      <div class="about-body rv">
+        <p>معلّم <strong>تقنية المعلومات</strong> في مدرسة السلطان تيمور بن فيصل (5-10)، مدرسة بنين في سلطنة عمان. مصري أعيش في عُمان، وأُدرّس الصفوف <strong>الخامس والسابع والتاسع</strong>، وأُعدّ تحضيري وواجباتي ودرجاتي على منصة <strong>نور</strong>.</p>
+        <p>أعمل على أن يفهم الطالب من أول مرة: أشرح بالعربية المبسطة، وأستبدل صور الكتاب الضعيفة بمخططات وصور واضحة من تصميمي، وأختم كل درس بتقويم وأسئلة مع إجاباتها. ولأن الأمان الرقمي صار جزءًا من المنهج ومن حياة الطالب، أقدّم مع زميلي <strong>أ/ أحمد السويسي</strong> مبادرة توعية تصل إلى الطلاب وأولياء الأمور والمدرسة.</p>
+        <div class="principles">
+          <div class="pr"><span class="n">01</span><div><div class="t">الوضوح قبل الزخرفة</div><div class="d">إن لم تُفهم الصورة أو المخطط، يُستبدل. الرسم الذي لا يشرح ليس تصميمًا.</div></div></div>
+          <div class="pr"><span class="n">02</span><div><div class="t">العربية المبسطة</div><div class="d">الشرح بالفصحى المبسطة لا بالعامية، لأن الدرس يُشاهد في الصف وفي البيت.</div></div></div>
+          <div class="pr"><span class="n">03</span><div><div class="t">كل درس بتقويم</div><div class="d">لا ينتهي الفيديو عند آخر معلومة: أسئلة وأنشطة وإجاباتها.</div></div></div>
+          <div class="pr"><span class="n">04</span><div><div class="t">الطالب قبل التقنية</div><div class="d">الفيديو والملصق والمبادرة لهدف واحد: أن يستخدم الطالب الإنترنت بأمان.</div></div></div>
+        </div>
+      </div>
+      <aside class="facts-card rv" aria-label="معلومات سريعة">
+        <h3>باختصار</h3>
+        <div class="fact-row"><span class="k">المادة</span><span class="v">تقنية المعلومات</span></div>
+        <div class="fact-row"><span class="k">المدرسة</span><span class="v">السلطان تيمور بن فيصل (5-10)</span></div>
+        <div class="fact-row"><span class="k">الصفوف</span><span class="v">الخامس · السابع · التاسع</span></div>
+        <div class="fact-row"><span class="k">المنصة</span><span class="v">نور</span></div>
+        <div class="fact-row"><span class="k">المبادرة</span><span class="v">حارس الأمان الرقمي</span></div>
+        <div class="fact-row"><span class="k">اللغة</span><span class="v">العربية</span></div>
+        <div class="fact-row"><span class="k">المكان</span><span class="v">سلطنة عمان</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="journey" aria-labelledby="journey-title">
+    <div class="sec-head rv">
+      <span class="eyebrow">الرحلــة</span>
+      <h2 class="sec-title" id="journey-title">هــذا الفصــل، خطــوة بخطــوة</h2>
+      <p class="sec-lede">من أول فيديو شرح إلى مبادرة كاملة في المدرسة. التواريخ هي تواريخ التنفيذ الفعلية.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item rv">
+        <span class="tl-date">الآن</span>
+        <h3>معلّم تقنية المعلومات</h3>
+        <p>الصفوف الخامس والسابع والتاسع، و10 شُعب في الجدول، بمنهج تقنية المعلومات العماني على منصة نور.</p>
+        <span class="where">مدرسة السلطان تيمور بن فيصل (5-10)</span>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">30 نوفمبر 2026</span>
+        <h3>أول درس مصوّر كامل للصف السابع</h3>
+        <p>اختيار الجهاز وإمكانية الوصول وحل المشكلات، بمقدمة تحمل عنوان الدرس واسم المادة، وبمراجعة ختامية للدرس.</p>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">2 ديسمبر 2026</span>
+        <h3>درس الشبكات للصف الخامس</h3>
+        <p>نسخة كاملة بالعربية المبسطة مع إصلاح الصور، بعد أن راجعتها بنفسي وطلبت لغة أوضح.</p>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">5 ديسمبر 2026</span>
+        <h3>المواطنة الرقمية والبريد الإلكتروني</h3>
+        <p>درسا الصف السابع والصف الخامس جاهزان بالنشر على نور، ومعهما أسئلة اختيار من متعدد وصح/خطأ كواجب إلكتروني.</p>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">8 ديسمبر 2026</span>
+        <h3>انطلاق مبادرة «حارس الأمان الرقمي»</h3>
+        <p>وثيقة المبادرة بأربعة محاور وخطة ثمانية أسابيع، مع أ/ أحمد السويسي.</p>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">9 ديسمبر 2026</span>
+        <h3>الملصقات والعرض والريلز</h3>
+        <p>خمسة ملصقات، وعرض تفاعلي من 13 شريحة، وأربعة ريلز، وثلاثة أنشطة Wordwall بعنوان «حارس الأمان الرقمي».</p>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">10 ديسمبر 2026</span>
+        <h3>فيلم «المفتاح»</h3>
+        <p>فيلم توعوي من 3:28 يروي قصة طالب في الصف التاسع يعطي كلمة مروره لشخص غريب.</p>
+      </div>
+      <div class="tl-item rv">
+        <span class="tl-date">12 ديسمبر 2026</span>
+        <h3>درس الأمان عبر الإنترنت يُفتح للطلاب</h3>
+        <p>الدرس منشور في منصة نور ومتاح للطلاب، ومعمل التوعية يدخل الصفوف.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="contact" aria-labelledby="contact-title">
+    <div class="contact-card rv">
+      <h2 class="contact-title" id="contact-title">عندك درس يحتاج <span class="hl">شرحًا</span>، أو مبادرة تحتاج <span class="hl">شكلًا</span>؟</h2>
+      <p class="contact-lede">أُدرّس، وأُنتج، وأُصمّم. لو تريد فيديو لدرس، أو مواد لمبادرة مدرسية، أو تصميم عرض أو ملصقات، راسلني وسأوضّح ما أستطيع عمله وموعده.</p>
+      <div class="contact-actions">
+        <a class="btn btn-solid" href="mailto:h.sediek25@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9">راسلني على البريد</a>
+        <a class="btn btn-ghost" href="#work" style="border-color:rgba(255,255,255,.24);color:#F5F5F0">تصفّح الأعمال</a>
+      </div>
+      <div class="contact-meta">
+        <span><b>البريد</b> h.sediek25@gmail.com</span>
+        <span><b>المدرسة</b> السلطان تيمور بن فيصل (5-10)</span>
+        <span><b>المكان</b> سلطنة عمان</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 هيثم الماشي · معلم تقنية المعلومات</span>
+    <a href="#top">العودة للأعلى ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#grid .card');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      cards.forEach(function(c){
+        var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
+        var show = (f === 'all') || cats.indexOf(f) !== -1;
+        c.classList.toggle('hide', !show);
+      });
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('.nav a, .mobile-nav a');
+  var ids = ['top','work','about','journey','contact'];
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){
+          a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach(function(id){ var s = document.getElementById(id); if (s) so.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
